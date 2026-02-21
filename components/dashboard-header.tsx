@@ -5,9 +5,10 @@ import { format } from "date-fns"
 import { Activity, ShieldCheck } from "lucide-react"
 
 export function DashboardHeader() {
-  const [currentTime, setCurrentTime] = useState(new Date())
+  const [currentTime, setCurrentTime] = useState<Date | null>(null)
 
   useEffect(() => {
+    setCurrentTime(new Date())
     const timer = setInterval(() => setCurrentTime(new Date()), 1000)
     return () => clearInterval(timer)
   }, [])
@@ -31,10 +32,10 @@ export function DashboardHeader() {
         <Activity className="size-4 text-[#059669]" />
         <div className="text-right">
           <div className="font-mono font-medium text-foreground tabular-nums">
-            {format(currentTime, "HH:mm:ss")}
+            {currentTime ? format(currentTime, "HH:mm:ss") : "--:--:--"}
           </div>
           <div className="text-xs">
-            {format(currentTime, "EEEE, d MMMM yyyy")}
+            {currentTime ? format(currentTime, "EEEE, d MMMM yyyy") : "\u00A0"}
           </div>
         </div>
       </div>
