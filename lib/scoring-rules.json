@@ -1,0 +1,37 @@
+{
+  "criticalCategories": [
+    "haemodialysis",
+    "renal",
+    "dialysis",
+    "end of life",
+    "oncology",
+    "radiotherapy",
+    "chemotherapy",
+    "cat d"
+  ],
+  "amberCategories": [
+    "safeguarding",
+    "cat e",
+    "medical need",
+    "cat a",
+    "cognitive",
+    "cat b"
+  ],
+  "rules": [
+    {
+      "status": "red",
+      "categories": ["haemodialysis", "renal", "dialysis", "end of life", "oncology", "radiotherapy", "chemotherapy", "cat d"],
+      "description": "Prior cancellation of a critical journey (dialysis, oncology, end of life)"
+    },
+    {
+      "status": "amber",
+      "categories": ["safeguarding", "cat e", "medical need", "cat a", "cognitive", "cat b"],
+      "description": "Prior cancellation of a lower-priority journey"
+    },
+    {
+      "status": "green",
+      "categories": [],
+      "description": "No cancellation history / non-priority appointment"
+    }
+  ]
+}
