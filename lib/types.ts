@@ -1,5 +1,8 @@
-// RAG Status types
-export type RAGStatus = "red" | "amber" | "green"
+// RAG(B) Status types (Risk Assessment Grade - Basic)
+export type RAGBStatus = "red" | "amber" | "green" | "blue"
+
+// Legacy alias for compatibility
+export type RAGStatus = RAGBStatus
 
 // Scoring rule configuration
 export interface ScoringRule {
@@ -121,7 +124,38 @@ export interface FilterState {
     red: boolean
     amber: boolean
     green: boolean
+    blue: boolean
   }
   category: string
   hospital: string
+}
+
+// API Response type (from backend /api/v1/journeys)
+export interface JourneyAPIResponse {
+  ragb: "red" | "amber" | "green" | "blue"
+  patient_name: string
+  journey_id: string
+  disability: string
+  category: string
+  hospital: string
+  clinic: string
+  journey_type: string
+  apt_time: string
+  status: string
+  desk: string
+}
+
+// Transformed journey for display (from API response)
+export interface DisplayJourney {
+  ragb: RAGBStatus
+  patientName: string
+  journeyId: string
+  disability: string
+  category: string
+  hospital: string
+  clinic: string
+  journeyType: string
+  aptTime: string
+  status: string
+  desk: string
 }

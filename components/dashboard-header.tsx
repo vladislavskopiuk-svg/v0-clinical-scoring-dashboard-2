@@ -24,7 +24,7 @@ export function DashboardHeader() {
             Clinical Scoring Dashboard
           </h1>
           <p className="text-sm text-muted-foreground">
-            Patient Journey Risk Assessment
+            RAG(B) Patient Journey Risk Assessment
           </p>
         </div>
       </div>
