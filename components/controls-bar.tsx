@@ -24,7 +24,6 @@ import { cn } from "@/lib/utils"
 interface ControlsBarProps {
   filters: FilterState
   onFilterChange: (filters: Partial<FilterState>) => void
-  contracts: string[]
   categories: string[]
   hospitals: string[]
   onRefresh: () => void
@@ -37,7 +36,6 @@ interface ControlsBarProps {
 export function ControlsBar({
   filters,
   onFilterChange,
-  contracts,
   categories,
   hospitals,
   onRefresh,
@@ -47,13 +45,13 @@ export function ControlsBar({
   refreshCountdown,
 }: ControlsBarProps) {
   const hasActiveFilters =
-    filters.contract !== "all" ||
     filters.search !== "" ||
     filters.category !== "all" ||
     filters.hospital !== "all" ||
     !filters.ragFilters.red ||
     !filters.ragFilters.amber ||
-    !filters.ragFilters.green
+    !filters.ragFilters.green ||
+    !filters.ragFilters.blue
 
   return (
     <div className="border-b border-border bg-card px-6 py-3">
@@ -77,24 +75,6 @@ export function ControlsBar({
             />
           </PopoverContent>
         </Popover>
-
-        {/* Contract Filter */}
-        <Select
-          value={filters.contract}
-          onValueChange={(value) => onFilterChange({ contract: value })}
-        >
-          <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="All Contracts" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All Contracts</SelectItem>
-            {contracts.map((c) => (
-              <SelectItem key={c} value={c}>
-                {c}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
 
         {/* Category Filter */}
         <Select
@@ -136,7 +116,7 @@ export function ControlsBar({
         <div className="relative flex-1 min-w-[200px] max-w-[320px]">
           <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Search patient, CHI, journey ID..."
+            placeholder="Search patient, journey ID..."
             value={filters.search}
             onChange={(e) => onFilterChange({ search: e.target.value })}
             className="pl-9 pr-8"
@@ -151,7 +131,7 @@ export function ControlsBar({
           )}
         </div>
 
-        {/* RAG Filter Toggles */}
+        {/* RAG(B) Filter Toggles */}
         <div className="flex items-center gap-1">
           <button
             onClick={() =>
@@ -201,6 +181,22 @@ export function ControlsBar({
           >
             G
           </button>
+          <button
+            onClick={() =>
+              onFilterChange({
+                ragFilters: { ...filters.ragFilters, blue: !filters.ragFilters.blue },
+              })
+            }
+            className={cn(
+              "flex items-center justify-center size-8 rounded-md text-xs font-bold border transition-all",
+              filters.ragFilters.blue
+                ? "bg-[#EFF6FF] text-[#2563EB] border-[#2563EB]/30"
+                : "bg-muted text-muted-foreground border-border opacity-40"
+            )}
+            aria-label={filters.ragFilters.blue ? "Hide blue risk journeys" : "Show blue risk journeys"}
+          >
+            B
+          </button>
         </div>
 
         {/* Clear Filters */}
@@ -210,11 +206,10 @@ export function ControlsBar({
             size="sm"
             onClick={() =>
               onFilterChange({
-                contract: "all",
                 search: "",
                 category: "all",
                 hospital: "all",
-                ragFilters: { red: true, amber: true, green: true },
+                ragFilters: { red: true, amber: true, green: true, blue: true },
               })
             }
             className="text-xs text-muted-foreground"

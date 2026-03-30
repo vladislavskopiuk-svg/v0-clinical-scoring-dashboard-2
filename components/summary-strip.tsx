@@ -1,6 +1,6 @@
 "use client"
 
-import type { RAGStatus } from "@/lib/types"
+import type { RAGBStatus } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
 interface SummaryStripProps {
@@ -8,14 +8,16 @@ interface SummaryStripProps {
     red: number
     amber: number
     green: number
+    blue: number
     total: number
   }
   ragFilters: {
     red: boolean
     amber: boolean
     green: boolean
+    blue: boolean
   }
-  onToggleFilter: (status: RAGStatus) => void
+  onToggleFilter: (status: RAGBStatus) => void
   isLoading: boolean
 }
 
@@ -27,7 +29,7 @@ export function SummaryStrip({
 }: SummaryStripProps) {
   const badges = [
     {
-      key: "red" as RAGStatus,
+      key: "red" as RAGBStatus,
       label: "Red",
       count: counts.red,
       bgColor: "bg-[#FEF2F2]",
@@ -37,7 +39,7 @@ export function SummaryStrip({
       active: ragFilters.red,
     },
     {
-      key: "amber" as RAGStatus,
+      key: "amber" as RAGBStatus,
       label: "Amber",
       count: counts.amber,
       bgColor: "bg-[#FFFBEB]",
@@ -47,7 +49,7 @@ export function SummaryStrip({
       active: ragFilters.amber,
     },
     {
-      key: "green" as RAGStatus,
+      key: "green" as RAGBStatus,
       label: "Green",
       count: counts.green,
       bgColor: "bg-[#ECFDF5]",
@@ -55,6 +57,16 @@ export function SummaryStrip({
       borderColor: "border-[#059669]/20",
       dotColor: "bg-[#059669]",
       active: ragFilters.green,
+    },
+    {
+      key: "blue" as RAGBStatus,
+      label: "Blue",
+      count: counts.blue,
+      bgColor: "bg-[#EFF6FF]",
+      textColor: "text-[#2563EB]",
+      borderColor: "border-[#2563EB]/20",
+      dotColor: "bg-[#2563EB]",
+      active: ragFilters.blue,
     },
     {
       key: null,
