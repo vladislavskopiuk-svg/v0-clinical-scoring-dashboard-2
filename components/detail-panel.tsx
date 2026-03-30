@@ -41,10 +41,11 @@ function DetailRow({ label, value }: { label: string; value?: string | number | 
   )
 }
 
-const ragConfig = {
+const ragConfig: Record<string, { bg: string; text: string; border: string; label: string }> = {
   red: { bg: "bg-[#FEF2F2]", text: "text-[#DC2626]", border: "border-[#DC2626]/20", label: "RED" },
   amber: { bg: "bg-[#FFFBEB]", text: "text-[#D97706]", border: "border-[#D97706]/20", label: "AMBER" },
   green: { bg: "bg-[#ECFDF5]", text: "text-[#059669]", border: "border-[#059669]/20", label: "GREEN" },
+  blue: { bg: "bg-[#EFF6FF]", text: "text-[#2563EB]", border: "border-[#2563EB]/20", label: "BLUE" },
 }
 
 export function DetailPanel({ journey }: DetailPanelProps) {

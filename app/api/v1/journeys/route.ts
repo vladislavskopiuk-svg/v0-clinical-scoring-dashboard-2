@@ -170,7 +170,5 @@ export async function GET(request: NextRequest) {
 
   // In a real implementation, filter by date
   // For now, return all mock data
-  console.log(`[API] Fetching journeys for date: ${date}`)
-
   return NextResponse.json(mockJourneys)
 }

@@ -1,22 +1,6 @@
 // RAG(B) Status types (Risk Assessment Grade - Basic)
 export type RAGBStatus = "red" | "amber" | "green" | "blue"
 
-// Legacy alias for compatibility
-export type RAGStatus = RAGBStatus
-
-// Scoring rule configuration
-export interface ScoringRule {
-  status: RAGStatus
-  categories: string[]
-  description: string
-}
-
-export interface ScoringConfig {
-  criticalCategories: string[]
-  amberCategories: string[]
-  rules: ScoringRule[]
-}
-
 // Patient/Journey types matching SOAP API structure
 export interface Address {
   Line1?: string
@@ -101,9 +85,9 @@ export interface JourneyRecord {
   ResponseMessage?: string
 }
 
-// Scored journey (with computed RAG)
+// Detailed journey with RAG(B) status from API
 export interface ScoredJourney extends JourneyRecord {
-  ragStatus: RAGStatus
+  ragStatus: RAGBStatus
   ragReason: string
 }
 
