@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useMemo } from "react"
 import { format } from "date-fns"
+import { useToast } from "@/hooks/use-toast"
 import { DashboardHeader } from "@/components/dashboard-header"
 import { ControlsBar } from "@/components/controls-bar"
 import { SummaryStrip } from "@/components/summary-strip"
@@ -35,6 +36,8 @@ function getRAGBSortOrder(status: RAGBStatus): number {
 }
 
 export function ClinicalDashboard() {
+  const { toast } = useToast()
+
   // Data state
   const [allJourneys, setAllJourneys] = useState<DisplayJourney[]>([])
   const [isLoading, setIsLoading] = useState(true)
@@ -67,20 +70,33 @@ export function ClinicalDashboard() {
       const dateParam = format(filters.date, "yyyy-MM-dd")
       const response = await fetch(`/api/v1/journeys?date=${dateParam}`)
       if (!response.ok) {
-        throw new Error("Failed to fetch journeys")
+        const body = await response.json().catch(() => null)
+        const detail = body?.message ?? `Status ${response.status}`
+        toast({
+          variant: "destructive",
+          title: "Failed to load journeys",
+          description: detail,
+        })
+        setAllJourneys([])
+        return
       }
       const data: JourneyAPIResponse[] = await response.json()
       const transformed = transformAPIResponse(data)
       setAllJourneys(transformed)
       setLastUpdated(new Date())
-    } catch (error) {
-      console.error("Error loading journeys:", error)
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Unknown error"
+      toast({
+        variant: "destructive",
+        title: "Connection error",
+        description: `Could not reach the server: ${message}`,
+      })
       setAllJourneys([])
     } finally {
       setIsLoading(false)
       setRefreshCountdown(REFRESH_INTERVAL)
     }
-  }, [filters.date])
+  }, [filters.date, toast])
 
   // Initial load
   useEffect(() => {
